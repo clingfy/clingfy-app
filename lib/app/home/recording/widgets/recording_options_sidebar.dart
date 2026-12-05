@@ -427,8 +427,9 @@ class RecordingOptionsSidebar extends StatelessWidget {
         onMicEchoCancellationEnabledChanged:
             onMicEchoCancellationEnabledChanged,
       ),
-      // Phase 10.3 (Windows): the live cursor-highlight overlay does not
-      // exist (setCursorHighlightEnabled is a no-op) — hide its control.
+      // Windows: the live cursor-highlight overlay is built (W11, #647),
+      // but its control stays hidden until the halo is checked on screen
+      // and in a recording. Remove the gate to unhide it.
       // Post-processing cursor rendering is separate and real.
       if (!isWindows())
         AppSettingsGroup(

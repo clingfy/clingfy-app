@@ -282,8 +282,10 @@ class RecordingSourceSection extends StatelessWidget {
                 label: l10n.changeArea,
                 onPressed: isRecording ? null : onPickArea,
               ),
-              // Phase 10.3 (Windows): revealAreaRecordingRegion is a
-              // native no-op — no reveal overlay exists yet.
+              // Windows: the reveal overlay is built (W12, #648) and shows
+              // after every area pick, but this manual button stays hidden
+              // until the outline is checked on screen (mixed DPI, every
+              // monitor). Remove the gate to unhide it.
               if (!isWindows())
                 AppButton(
                   size: AppButtonSize.regular,

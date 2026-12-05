@@ -24,11 +24,11 @@ there, so there is nothing to ship).
 | Window recording | Record a single app window. | ✅ | ✅ |
 | Area recording | Draw a custom region and record just that. | ✅ | ✅ |
 | Capture quality presets | Not available. Recording always captures at the display's native resolution; output size is chosen at export instead — see **Resolution presets** under Export. | — | — |
-| Frame rate control | 30 or 60 fps. | ✅ | — |
+| Frame rate control | 30 or 60 fps. | ✅ | ✅ |
 | Pause & resume | Pause mid-recording and continue seamlessly. | ✅ | ✅ |
 | Countdown timer | 3 / 5 / 10-second on-screen countdown before capture. | ✅ | ✅ |
 | Auto-stop | Stop automatically after a set duration. | ✅ | ✅ |
-| Floating recording indicator | Always-on-top pill with pause / resume / stop. | ✅ | — |
+| Floating recording indicator | Always-on-top pill with pause / resume / stop. | ✅ | ✅ |
 | Pre-recording control bar | Native bar to pick display / window / area, camera, mic, system audio before recording. | ✅ | — |
 | Exclude Clingfy from capture | Keeps the recorder's own windows out of the video. | ✅ | — |
 | Project bundles | Every recording is a reopenable `.clingfyproj` project. | ✅ | ✅ |
@@ -39,14 +39,14 @@ there, so there is nothing to ship).
 |---|---|---|---|
 | System audio capture | Record what plays through the speakers. | ✅ | ✅ (48 kHz devices) |
 | Microphone capture | Record the mic alongside the screen. | ✅ | ✅ |
-| Microphone gain | Boost the mic up to +24 dB. Applied at export and previewed live (there is no capture-time input gain). | ✅ | 🚧 (export; audible in the preview once the timeline has a cut) |
+| Microphone gain | Boost the mic up to +24 dB. Applied at export and previewed live (there is no capture-time input gain). | ✅ | ✅ |
 | Live mic level meter | dBFS meter while setting up. | ✅ | 🚧 |
 | Exclude mic from system audio | Stops mic bleed into the system track. | ✅ | n/a (WASAPI captures system audio as loopback on the render endpoint and the mic on a separate capture endpoint, so the mic is never in the system track; the toggle is hidden rather than always-on) |
 | Export gain + volume | Per-export audio gain (dB) and volume. | ✅ | ✅ |
-| Export audio quality | Standard / High / Best AAC — 192 / 256 / 320 kbps, chosen in the export dialog (the tier is a ceiling, raised only at 48 kHz). | ✅ | 🚧 (every tier exports at 192 kbps; the higher tiers are not offered) |
+| Export audio quality | Standard / High / Best AAC — 192 / 256 / 320 kbps, chosen in the export dialog (the tier is a ceiling, raised only at 48 kHz). | ✅ | ✅ (a system whose AAC encoder refuses 256 / 320 kbps exports at 192) |
 | Loudness normalization | One-click scale at export so the loudest sample lands on a target you pick (−24 to −6 dBFS). A sample-peak match, not LUFS. Export only — never previewed. Mic only on recordings with a separate mic track. | ✅ | ✅ |
-| Live audio mix preview | Hear volume and gain changes while editing; voice cleanup too, on recordings with a separate mic track. Loudness normalization is never previewed on either platform. | ✅ | 🚧 (volume only until a real cut or trim) |
-| Voice cleanup | On-device background-noise removal for the mic (Light / Balanced), previewed live and baked at export. Mic only — system audio is never denoised. Off by default. | ✅ | 🚧 (export baked; live preview only after a cut) |
+| Live audio mix preview | Hear volume and gain changes while editing; voice cleanup too, on recordings with a separate mic track. Loudness normalization is never previewed on either platform. | ✅ | ✅ |
+| Voice cleanup | On-device background-noise removal for the mic (Light / Balanced), previewed live and baked at export. Mic only — system audio is never denoised. Off by default. | ✅ | ✅ |
 
 ## Camera overlay
 
@@ -54,7 +54,7 @@ there, so there is nothing to ship).
 |---|---|---|---|
 | Live camera bubble | Floating webcam overlay while recording. | ✅ | 🚧 (opt-in) |
 | Separate camera source | Camera records to its own file — re-place and restyle it in post. | ✅ | ✅ |
-| Layout presets | Corners, side-by-side, stacked, background. | ✅ | 🚧 |
+| Layout presets | Corners, side-by-side, stacked, background. | ✅ | ✅ |
 | Drag to position + size | Free placement, ~8–45 % of the canvas. | ✅ | 🚧 |
 | Shapes | Circle / rounded rect / square / squircle. | ✅ | ✅ |
 | Border, shadow, opacity, mirror, fit/fill | Full bubble styling. | ✅ | 🚧 |
@@ -70,11 +70,11 @@ there, so there is nothing to ship).
 |---|---|---|---|
 | Cursor recorded as data | Cursor + clicks captured to a sidecar, re-rendered at export — not burned into pixels. | ✅ | ✅ |
 | Cursor size at export | Scale the rendered cursor 0.5×–3×. | ✅ | 🚧 (arrow shape only) |
-| Live cursor highlight | Halo around the cursor while recording, with strength control. | ✅ | — |
-| Smart zoom | Click-driven automatic zoom suggestions. | ✅ | ✅ (automatic only) |
+| Live cursor highlight | Halo around the cursor while recording, with strength control. | ✅ | 🚧 (built; the control stays hidden until it is checked on screen) |
+| Smart zoom | Click-driven automatic zoom suggestions. | ✅ | ✅ |
 | Follow-cursor zoom | Zoom that tracks the cursor, with hysteresis smoothing. | ✅ | 🚧 |
 | Fixed-target zoom segments | Manual segments with a draggable focus target. | ✅ (preview only: not saved or exported yet) | ✅ (saved + exported) |
-| Zoom timeline editor | Add / move / resize segments, up to 3× magnification. | ✅ | — (zoom lane read-only) |
+| Zoom timeline editor | Add / move / resize segments, up to 3× magnification. | ✅ | ✅ |
 
 ## Editing (new in v1.0.5)
 

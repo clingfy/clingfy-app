@@ -116,17 +116,17 @@ Recording & devices
   default). An incompatible device is skipped with a warning instead of
   being resampled.
 - The system's yellow capture border stays visible during recording.
-- There is no floating recording-indicator overlay yet — control
-  recording (pause/resume/stop) from the app window.
+- A floating recording indicator shows while you record, with pause /
+  resume / stop; the same controls stay in the app window.
 - A crash mid-recording cannot salvage the video: on next launch you get
   a "recording was interrupted" notice and the unplayable remnants are
   cleaned up.
 
 Editing & export
 
-- **Smart zoom is automatic-only** (driven by clicks). The zoom timeline
-  is read-only on Windows; manual zoom segment editing is not available
-  yet.
+- Smart zoom suggests segments from your clicks, and you can add, move
+  and resize zoom segments by hand on the timeline. A segment's focus
+  point can be dragged; it is saved and exported.
 - Cursor, smart zoom, and click rings render **in the export**, not in
   the preview player (the post-processing panels say "applied on
   export"). The camera bubble *is* shown live in the preview, including
@@ -148,6 +148,6 @@ App & updates
 
 - Update checks live only in **Settings → About** (no update chip
   anywhere else, and no background checks in the beta).
-- Some macOS settings (capture frame rate, cursor highlight, image
+- Some macOS settings (cursor highlight, image
   backgrounds, exclude-mic-from-system-audio) are hidden on Windows
   because they don't apply yet — that's deliberate, not a bug.

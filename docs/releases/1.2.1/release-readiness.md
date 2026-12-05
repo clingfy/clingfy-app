@@ -59,6 +59,11 @@ Notes:
   1.2.1 with `com.clingfy.clingfy.dev` / `com.clingfy.clingfy`, and the dev
   Release build launched without errors. The pipeline rebuilds and signs; these
   are the prepare-time results, not the shipped artifacts.
+* 2026-12-05, re-run on the merged tree (`0bf0b42`, after the develop merge):
+  format and both analyzes clean, 1722 Flutter tests pass (4 skipped). Both
+  flavours built as Release and read 1.2.1 with the right bundle ids. Not
+  launched this time. CI on `0bf0b42` was green on every job on 2026-10-30,
+  native macOS and Windows included.
 
 ---
 
@@ -77,7 +82,15 @@ Verify the full recording workflow.
 
 Notes:
 
-*
+* Not ticked: no per-box record exists. What is on record is the 1.2.1
+  end-to-end run of 2026-10-29, which found the three release-only fixes
+  (#633 cut export deleted by its colour check, #634 take stuck on
+  "stopping", #638 speaker speech captioned twice); each fix's commit body
+  records a live re-check. That run predates the develop merge of
+  2026-10-30, so the smoke below is still owed on the merged tree.
+* The dev Mac was rebooted (up since 2026-11-28), which clears the suspect
+  capture state from 2026-10-19 that `TODOS.md` blames for the AVFoundation
+  fallback failing. Run the smoke before it accumulates another long uptime.
 
 ---
 
@@ -158,16 +171,17 @@ Notes:
 
 Ensure repository documentation and release tooling are in place.
 
-* [ ] release tooling documented in `ops/release/README.md`
+* [x] release tooling documented in `ops/release/README.md`
 * [ ] `README.md` updated
-* [ ] `LICENSE` added
-* [ ] `LICENSING.md` added
-* [ ] `CONTRIBUTING.md` added
-* [ ] `SECURITY.md` added
+* [x] `LICENSE` added
+* [x] `LICENSING.md` added
+* [x] `CONTRIBUTING.md` added
+* [x] `SECURITY.md` added
 
 Notes:
 
-*
+* 2026-12-05: the five files exist on `release/1.2.1`. `README.md` is left
+  for the owner to judge.
 
 ---
 
@@ -211,7 +225,10 @@ parity work on both platforms from one tree.
 * Parity work W1-W13 (#635-#651) is in. The owner tested the Windows build on
   the dev box on 2026-10-30 before the merge.
 * The live cursor highlight (#647) and Reveal Area outline (#648) are built
-  but their controls stay **hidden** in this release (owner's call). Unhide
+  but their controls stay **hidden** in this release (owner's call). The
+  Reveal Area outline itself is not hidden: it shows for about a second
+  after every area pick (`devices_router.cpp`, `ShowAreaReveal()`); only the
+  manual button is gated. Unhide
   them later by removing the `!isWindows()` gates in
   `recording_options_sidebar.dart` and `recording_source_section.dart`.
 * "Exclude Clingfy from capture" is not built on Windows
